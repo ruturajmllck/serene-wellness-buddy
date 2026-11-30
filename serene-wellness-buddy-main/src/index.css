@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Wellness App - Soft Pastel Theme */
+    --background: 355 100% 99%;
+    --foreground: 220 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 25%;
+
+    /* Mint Green Primary */
+    --primary: 160 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Lavender Secondary */
+    --secondary: 260 60% 85%;
+    --secondary-foreground: 260 30% 25%;
+
+    /* Soft Peach Muted */
+    --muted: 20 100% 95%;
+    --muted-foreground: 220 15% 55%;
+
+    /* Light Blue Accent */
+    --accent: 200 80% 85%;
+    --accent-foreground: 200 50% 25%;
+
+    --destructive: 0 75% 70%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 90%;
+    --input: 220 20% 94%;
+    --ring: 160 60% 65%;
+
+    --radius: 1rem;
+
+    /* Custom Wellness Colors */
+    --wellness-mint: 160 60% 65%;
+    --wellness-lavender: 260 60% 85%;
+    --wellness-peach: 20 100% 85%;
+    --wellness-blue: 200 80% 85%;
+    --wellness-sage: 140 30% 80%;
+    
+    /* Gradients */
+    --gradient-wellness: linear-gradient(135deg, hsl(160 60% 65%), hsl(200 80% 85%));
+    --gradient-calm: linear-gradient(180deg, hsl(260 60% 95%), hsl(20 100% 97%));
+    --gradient-hero: linear-gradient(135deg, hsl(160 60% 70%), hsl(260 60% 80%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(160 60% 65% / 0.1);
+    --shadow-card: 0 8px 30px -8px hsl(220 15% 25% / 0.08);
+    --shadow-float: 0 12px 40px -10px hsl(160 60% 65% / 0.15);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - Soothing night theme */
+    --background: 220 30% 8%;
+    --foreground: 210 40% 92%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 210 40% 92%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 40% 92%;
+
+    --primary: 160 50% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 40% 20%;
+    --secondary-foreground: 260 60% 85%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 200 60% 30%;
+    --accent-foreground: 200 80% 85%;
+
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 18%;
+    --input: 220 25% 15%;
+    --ring: 160 50% 60%;
+    
+    /* Dark mode wellness colors */
+    --wellness-mint: 160 50% 60%;
+    --wellness-lavender: 260 40% 70%;
+    --wellness-peach: 20 80% 70%;
+    --wellness-blue: 200 60% 70%;
+    --wellness-sage: 140 25% 60%;
+    
+    /* Dark gradients */
+    --gradient-wellness: linear-gradient(135deg, hsl(160 50% 35%), hsl(200 60% 40%));
+    --gradient-calm: linear-gradient(180deg, hsl(260 40% 15%), hsl(20 60% 18%));
+    --gradient-hero: linear-gradient(135deg, hsl(160 50% 40%), hsl(260 40% 45%));
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Wellness App Custom Components */
+  .wellness-card {
+    @apply bg-card rounded-2xl p-6 shadow-[var(--shadow-card)] border border-border/50;
+    transition: var(--transition-smooth);
+  }
+  
+  .wellness-card:hover {
+    @apply shadow-[var(--shadow-float)] -translate-y-1;
+  }
+  
+  .wellness-button {
+    @apply bg-gradient-to-br from-primary to-accent text-primary-foreground 
+           rounded-2xl px-6 py-4 font-medium shadow-[var(--shadow-soft)]
+           transition-all duration-300 hover:shadow-[var(--shadow-float)] 
+           hover:-translate-y-1 active:scale-95;
+  }
+  
+  .wellness-icon-button {
+    @apply bg-white/80 backdrop-blur-sm rounded-full p-4 shadow-[var(--shadow-soft)]
+           transition-all duration-300 hover:shadow-[var(--shadow-float)] 
+           hover:-translate-y-1 hover:bg-white dark:bg-card/80 dark:hover:bg-card;
+  }
+  
+  .floating-bot {
+    @apply fixed bottom-6 right-6 z-50 bg-gradient-to-br from-primary to-accent
+           rounded-full p-4 shadow-[var(--shadow-float)] 
+           animate-bounce cursor-pointer transition-all duration-300
+           hover:scale-110 hover:shadow-[var(--shadow-float)];
+  }
+  
+  .gradient-wellness {
+    background: var(--gradient-wellness);
+  }
+  
+  .gradient-calm {
+    background: var(--gradient-calm);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .wellness-mint {
+    background-color: hsl(var(--wellness-mint));
+  }
+  
+  .wellness-lavender {
+    background-color: hsl(var(--wellness-lavender));
+  }
+  
+  .wellness-peach {
+    background-color: hsl(var(--wellness-peach));
+  }
+  
+  .wellness-blue {
+    background-color: hsl(var(--wellness-blue));
+  }
+}
